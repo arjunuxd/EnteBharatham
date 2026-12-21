@@ -1,6 +1,6 @@
 # Project Update — EnteBharatham
 
-**Last updated:** 26 October 2026
+**Last updated:** 21 December 2026
 
 **Project:** EnteBharatham (Ente Bharatham / My India) — India's Living Heritage Archive
 
@@ -276,7 +276,7 @@ draft ──submit──▶ pending_review ──approve──▶ published
 
 ---
 
-## 6. Latest updates — 26 October 2026
+## 6. Latest updates
 
 ### 6.1 Registration and sign-in fixed
 
@@ -340,11 +340,31 @@ stale sessions, and test audit events were removed after verification.
 - Added `/audit.json` to `.gitignore` so local dependency-audit output is not published accidentally.
 - Re-ran formatting, lint, typecheck, full test suites, production build, and dependency audit.
 
+### 6.4 Dependency security upgrades — 21 December 2026
+
+**Problem:** A later GitHub security audit reported critical advisories in the MongoDB Node.js
+driver chain and Vite, plus a moderate advisory in `semver`. The MongoDB advisories required major
+version upgrades of both `mongoose` and the test-only `mongodb-memory-server`.
+
+**Fix:**
+
+- Upgraded the API from `mongoose` 8 to `^9.13.6` and the test database from
+  `mongodb-memory-server` 10 to `^12.1.0`.
+- Updated the lockfile so the MongoDB driver used by the API, sessions, and test harness resolves to
+  patched releases.
+- Applied non-breaking audit fixes for `vite` and `semver`.
+- Replaced deprecated `findOneAndUpdate` / `findOneAndReplace` option `new: true` with
+  `returnDocument: 'after'` across the API services and rate-limit store. Behavior is unchanged;
+  this removes Mongoose 9 deprecation warnings.
+
+**Verified:** `npm run audit:deps` reports 0 advisories, all quality gates pass, and no application
+code behavior changed in the full API and web test suites.
+
 ---
 
 ## 7. Validation evidence
 
-Verified on 26 October 2026 from a clean local run:
+Verified on 21 December 2026 from a clean local run:
 
 | Check            | Command                              | Result                           |
 | ---------------- | ------------------------------------ | -------------------------------- |

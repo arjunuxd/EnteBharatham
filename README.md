@@ -8,8 +8,8 @@ create an account, contribute records with consent and rights information, uploa
 with moderators to publish accurate, well-attributed material. Approved records are publicly
 discoverable through search, regional and language browsing, and related-record recommendations.
 
-> **Status:** Active development. The core platform is feature-complete and in pre-production
-> hardening. Latest verification: **26 October 2026**. See
+> **Status:** Active development. The core platform is feature-complete and in pre-production  
+> hardening. Latest verification: **21 December 2026**. See
 > [projectupdate.md](projectupdate.md) for the full current status, latest changes, and pending
 > work.
 
@@ -65,7 +65,7 @@ discoverable through search, regional and language browsing, and related-record 
 | ---------- | ------------------------------------------------------------------------------------- |
 | Monorepo   | npm workspaces, TypeScript strict mode                                                |
 | Web        | React 18, Vite 7, React Router 7, Tailwind CSS 4, Lucide icons                        |
-| API        | Node.js, Express 5, Mongoose 8, Zod 4                                                 |
+| API        | Node.js, Express 5, Mongoose 9, Zod 4                                                 |
 | Database   | MongoDB (records, users, sessions, audit events, rate limits)                         |
 | Shared     | `@entebharatham/shared` — domain types, constants, and shared contracts               |
 | Email      | Development console transport, in-memory test transport, SMTP via Nodemailer          |
@@ -294,7 +294,7 @@ npm run audit:deps     # npm audit (high+)
 The API suite uses an isolated in-memory MongoDB, so it does not need a running database. The web
 suite uses Vitest with jsdom and Testing Library.
 
-**Latest verified run — 26 October 2026:**
+**Latest verified run — 21 December 2026:**
 
 | Gate             | Result                       |
 | ---------------- | ---------------------------- |

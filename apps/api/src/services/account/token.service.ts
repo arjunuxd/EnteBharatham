@@ -50,7 +50,7 @@ export async function consumeAccountToken(
       expiresAt: { $gt: new Date() },
     },
     { $set: { usedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   )
     .select({ userId: 1 })
     .exec();

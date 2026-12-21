@@ -133,7 +133,7 @@ export async function updateOwnProfile(
   const user = await UserModel.findOneAndUpdate(
     { _id: userId, accountStatus: 'active' },
     { $set: set },
-    { new: true },
+    { returnDocument: 'after' },
   ).exec();
 
   if (user === null) {

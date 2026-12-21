@@ -66,7 +66,7 @@ export class MongoRateLimitStore implements Store {
       const incremented = await RateLimitModel.findOneAndUpdate(
         { key: prefixedKey, resetTime: { $gt: now } },
         { $inc: { count: 1 } },
-        { new: true },
+        { returnDocument: 'after' },
       ).exec();
       if (incremented) {
         return { totalHits: incremented.count, resetTime: incremented.resetTime };
@@ -76,7 +76,7 @@ export class MongoRateLimitStore implements Store {
       const reset = await RateLimitModel.findOneAndUpdate(
         { key: prefixedKey, resetTime: { $lte: now } },
         { $set: { count: 1, resetTime } },
-        { new: true },
+        { returnDocument: 'after' },
       ).exec();
       if (reset) {
         return { totalHits: reset.count, resetTime: reset.resetTime };
@@ -87,7 +87,7 @@ export class MongoRateLimitStore implements Store {
       const raced = await RateLimitModel.findOneAndUpdate(
         { key: prefixedKey, resetTime: { $gt: new Date() } },
         { $inc: { count: 1 } },
-        { new: true },
+        { returnDocument: 'after' },
       ).exec();
       if (raced) {
         return { totalHits: raced.count, resetTime: raced.resetTime };
@@ -106,7 +106,7 @@ export class MongoRateLimitStore implements Store {
         const retried = await RateLimitModel.findOneAndUpdate(
           { key: prefixedKey, resetTime: { $gt: new Date() } },
           { $inc: { count: 1 } },
-          { new: true },
+          { returnDocument: 'after' },
         ).exec();
         if (retried) {
           return { totalHits: retried.count, resetTime: retried.resetTime };
@@ -114,7 +114,7 @@ export class MongoRateLimitStore implements Store {
         const reset = await RateLimitModel.findOneAndUpdate(
           { key: prefixedKey, resetTime: { $lte: new Date() } },
           { $set: { count: 1, resetTime: new Date(Date.now() + windowMs) } },
-          { new: true },
+          { returnDocument: 'after' },
         ).exec();
         if (reset) {
           return { totalHits: reset.count, resetTime: reset.resetTime };

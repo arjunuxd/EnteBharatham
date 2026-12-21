@@ -59,7 +59,7 @@ export async function confirmEmailVerification(
   const user = await UserModel.findOneAndUpdate(
     { _id: userId },
     { $set: { emailVerified: true, emailVerifiedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   ).exec();
   if (user === null) {
     return { ok: false, message: 'Invalid or expired verification link' };
@@ -117,7 +117,7 @@ export async function resetPassword(
   const user = await UserModel.findOneAndUpdate(
     { _id: userId, accountStatus: 'active' },
     { $inc: { credentialVersion: 1 }, $set: { passwordHash } },
-    { new: true },
+    { returnDocument: 'after' },
   ).exec();
 
   if (user === null) {

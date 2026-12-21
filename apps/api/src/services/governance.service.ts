@@ -611,7 +611,7 @@ export async function actionWithdrawal(
     const media = await HeritageMediaModel.findOneAndUpdate(
       { _id: request.mediaId },
       { $set: { lifecycleState } },
-      { new: true },
+      { returnDocument: 'after' },
     ).exec();
     if (lifecycleState === 'removed' && media !== null && storage !== undefined) {
       const { deleteStoredMediaIfUnreferenced } = await import('./media/media.service.js');
